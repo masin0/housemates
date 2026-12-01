@@ -72,6 +72,8 @@ svg{display:block}
 .seg button + button{border-left:1.5px solid var(--ink)}
 .seg button.on{background:var(--ink);color:var(--cream)}
 .auth-msg,.form-msg{margin-top:12px;font-size:var(--t-meta);font-weight:700;text-align:center;color:var(--rust);min-height:20px}
+.auth-msg.ok{color:var(--ink)}
+.auth-link{display:block;margin:10px auto 0;min-height:44px;padding:10px 12px;font-weight:700;font-size:var(--t-meta);color:var(--ink);background:none;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- STRUTTURA: intestazione, barra in basso ---------- */
 .app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
@@ -467,7 +469,7 @@ body.sheet-open .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
   <div class="auth-card">
     <div class="logo"><span id="logo1" style="display:contents"></span>Via Frejus</div>
     <p class="auth-sub">La casa, organizzata tra noi quattro</p>
-    <div class="seg">
+    <div class="seg" id="seg">
       <button type="button" id="seg-login" class="on">Accedi</button>
       <button type="button" id="seg-signup">Registrati</button>
       <button type="button" id="seg-guest">Ospite</button>
@@ -475,11 +477,15 @@ body.sheet-open .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
     <form id="auth-form" autocomplete="on">
       <label class="field" id="f-nome" hidden><span class="lbl" id="lbl-nome">Nome</span><input id="nome" type="text" autocomplete="given-name" placeholder="Come ti chiamano gli altri"></label>
       <label class="field" id="f-email"><span class="lbl">Email</span><input id="email" type="email" autocomplete="email" required></label>
-      <label class="field" id="f-pw"><span class="lbl">Password</span><input id="pw" type="password" autocomplete="current-password" minlength="6" required></label>
+      <label class="field" id="f-pw"><span class="lbl" id="lbl-pw">Password</span><input id="pw" type="password" autocomplete="current-password" minlength="6" required></label>
       <p class="note" id="guest-note" hidden>Entri senza email né password: potrai usare il bagno e lasciare recensioni e consigli per la casa.</p>
       <p class="note" id="signup-note" hidden>Dopo la registrazione un coinquilino deve accettarti dall’app: fino ad allora non vedi i dati della casa.</p>
+      <p class="note" id="forgot-note" hidden>Scrivi l’email con cui ti sei registrato: ti mandiamo un link per scegliere una nuova password.</p>
+      <p class="note" id="newpw-note" hidden>Scegli la nuova password: almeno 6 caratteri.</p>
       <button class="btn" id="auth-btn" type="submit">Accedi</button>
-      <p class="auth-msg" id="auth-msg"></p>
+      <p class="auth-msg" id="auth-msg" role="status" aria-live="polite"></p>
+      <button class="auth-link" type="button" id="forgot-link">Password dimenticata?</button>
+      <button class="auth-link" type="button" id="back-login" hidden>Torna ad Accedi</button>
     </form>
   </div>
 </main>
@@ -537,6 +543,9 @@ const SUPABASE_URL = 'https://vbxxbxtknnxnodicvwsp.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_DAYCi4wtzFMiMKOGOiZv8Q_t-vmZetc';
 /* Chiave pubblica delle notifiche push (la privata sta solo su Supabase) */
 const VAPID_PUBLIC = 'BGxlz52gT9upK4zY_XyxbBQg-5ve-fURGC3tugEyZEmuaggOlIwSDqcigLZMq9HwVb5NhHwRBaRxgUcHFJyDpZw';
+/* Link "recupera password" dalla mail: Supabase torna qui con #type=recovery (o #error_code=... se il link è scaduto) */
+const LINK = new URLSearchParams(location.hash.slice(1));
+const RECOVERY = LINK.get('type') === 'recovery', LINK_ERR = LINK.get('error_code');
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 /* Stato "bagno occupato / libero" (tasto Entro, timer, Segna come libero, comandi nella palette).
@@ -687,19 +696,26 @@ function setMode(m){
     $('#seg-' + k).classList.toggle('on', m === k);
     $('#seg-' + k).setAttribute('aria-pressed', String(m === k));
   }
-  const g = m === 'guest';
-  $('#f-nome').hidden = m === 'login';
-  $('#f-email').hidden = g; $('#f-pw').hidden = g;
-  $('#email').required = !g; $('#pw').required = !g;
+  const g = m === 'guest', f = m === 'forgot', n = m === 'newpw';
+  $('#seg').hidden = f || n;
+  $('#f-nome').hidden = m === 'login' || f || n;
+  $('#f-email').hidden = g || n; $('#f-pw').hidden = g || f;
+  $('#email').required = !g && !n; $('#pw').required = !g && !f;
+  $('#lbl-pw').textContent = n ? 'Nuova password' : 'Password';
   $('#guest-note').hidden = !g;
+  $('#forgot-note').hidden = !f; $('#newpw-note').hidden = !n;
+  $('#forgot-link').hidden = m !== 'login'; $('#back-login').hidden = !f;
   $('#signup-note').hidden = m !== 'signup';
   $('#lbl-nome').textContent = g ? 'Nickname' : 'Nome';
   $('#nome').placeholder = g ? 'Come vuoi farti chiamare' : 'Come ti chiamano gli altri';
   $('#nome').maxLength = g ? 30 : 60;
-  $('#auth-btn').textContent = m === 'login' ? 'Accedi' : g ? 'Entra come ospite' : 'Crea account';
+  $('#auth-btn').textContent = m === 'login' ? 'Accedi' : g ? 'Entra come ospite' : f ? 'Mandami il link' : n ? 'Salva la nuova password' : 'Crea account';
   $('#pw').autocomplete = m === 'login' ? 'current-password' : 'new-password';
-  $('#auth-msg').textContent = '';
+  authMsg('');
 }
+function authMsg(t, ok){ $('#auth-msg').textContent = t; $('#auth-msg').classList.toggle('ok', !!ok); }
+$('#forgot-link').onclick = () => { setMode('forgot'); $('#email').focus(); };
+$('#back-login').onclick = () => setMode('login');
 $('#seg-login').onclick = () => setMode('login');
 $('#seg-signup').onclick = () => setMode('signup');
 $('#seg-guest').onclick = () => setMode('guest');
@@ -712,15 +728,28 @@ function traduciAuth(m){
   if (/signups not allowed|signup.*disabled/i.test(m)) return 'Le registrazioni sono chiuse';
   if (/valid email|invalid format/i.test(m)) return 'Email non valida';
   if (/not confirmed/i.test(m)) return 'Prima conferma l’email: apri il link che ti è arrivato';
+  if (/should be different/i.test(m)) return 'La nuova password deve essere diversa da quella vecchia';
+  if (/security purposes|rate limit/i.test(m)) return 'Hai già chiesto un link da poco: aspetta un minuto e riprova';
+  if (/session missing|session not found|expired/i.test(m)) return 'Il link è scaduto: chiedine uno nuovo da “Password dimenticata?”';
   return errMsg({message:m});
 }
 
 $('#auth-form').onsubmit = async e => {
   e.preventDefault();
   const email = $('#email').value.trim(), password = $('#pw').value, nome = $('#nome').value.trim();
-  const btn = $('#auth-btn'); btn.disabled = true; $('#auth-msg').textContent = '';
+  const btn = $('#auth-btn'); btn.disabled = true; authMsg('');
   try {
-    if (mode === 'guest') {
+    if (mode === 'forgot') {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      if (error) throw error;
+      authMsg('Fatto: se l’email è registrata ti arriva un link. Guarda anche nello spam.', true);
+    } else if (mode === 'newpw') {
+      const { data, error } = await sb.auth.updateUser({ password });
+      if (error) throw error;
+      history.replaceState(null, '', location.pathname);
+      await enterApp(data.user);
+      toast('Password cambiata');
+    } else if (mode === 'guest') {
       if (!nome) throw new Error('Scegli un nickname');
       const { data, error } = await sb.auth.signInAnonymously({ options:{ data:{ nome } } });
       if (error) throw error;
@@ -729,7 +758,7 @@ $('#auth-form').onsubmit = async e => {
       if (!nome) throw new Error('Inserisci il tuo nome');
       const { data, error } = await sb.auth.signUp({ email, password, options:{ data:{ nome } } });
       if (error) throw error;
-      if (!data.session) { $('#auth-msg').textContent = 'Account creato: conferma dalla mail, poi accedi.'; return; }
+      if (!data.session) { authMsg('Account creato: conferma dalla mail, poi accedi.', true); return; }
       await enterApp(data.user);
     } else {
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
@@ -737,7 +766,7 @@ $('#auth-form').onsubmit = async e => {
       await enterApp(data.user);
     }
   } catch (err) {
-    $('#auth-msg').textContent = traduciAuth(err.message);
+    authMsg(traduciAuth(err.message));
   } finally { btn.disabled = false; }
 };
 
@@ -751,7 +780,11 @@ function showAuth(){
   setMode('login');
 }
 const logout = () => customConfirm(isGuest() ? 'Se esci il tuo nickname sparisce e dovrai rientrare come nuovo ospite. Uscire?' : 'Vuoi uscire dall’account?', () => sb.auth.signOut());
-sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') showAuth(); });
+sb.auth.onAuthStateChange(ev => {
+  if (ev === 'SIGNED_OUT') showAuth();
+  if (ev === 'PASSWORD_RECOVERY' && mode !== 'newpw') setTimeout(showNewPassword);
+});
+function showNewPassword(){ showAuth(); setMode('newpw'); $('#pw').value = ''; $('#pw').focus(); }
 
 /* ====== NAVIGAZIONE ====== */
 async function enterApp(user){
@@ -2776,7 +2809,13 @@ document.addEventListener('visibilitychange', async () => {
 /* ====== AVVIO ====== */
 (async () => {
   const { data:{ session } } = await sb.auth.getSession();
+  if (RECOVERY && session) return showNewPassword();
   session ? enterApp(session.user) : showAuth();
+  if (LINK_ERR && !session) {
+    history.replaceState(null, '', location.pathname);
+    setMode('forgot');
+    authMsg('Il link non è più valido: chiedine uno nuovo.');
+  }
 })();
 </script>
 </body>
