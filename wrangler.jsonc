@@ -1,0 +1,9 @@
+// Cloudflare Workers (static assets): pubblica la cartella site/ così com'è, senza build.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "frejusmates",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site"
+  }
+}

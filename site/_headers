@@ -1,0 +1,4 @@
+# Header HTTP letti da Cloudflare (questo file non viene servito).
+# Il service worker non va mai messo in cache, così gli aggiornamenti arrivano subito.
+/sw.js
+  Cache-Control: no-cache
