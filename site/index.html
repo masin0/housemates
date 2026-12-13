@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#301C2B">
+<meta name="theme-color" content="#e3e3e3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Via Frejus">
 <title>Via Frejus</title>
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -460,6 +460,208 @@ body.sheet-open .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
 .row .rs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.static{cursor:default}
 .t-bar{display:none}
+
+/* =====================================================================
+   REDESIGN 2026-12 (stile "replica"): grigio calmo, Inter leggero, numeri a puntini (Doto),
+   card a sfumatura morbida, vetro smerigliato, etichette fluo solo dove guardare.
+   Sta in fondo apposta: sovrascrive i token e i pezzi comuni, così anche le pagine secondarie
+   (Soldi, Bacheca, Decisioni, Ospiti, Consigli, Gestione) prendono il nuovo aspetto.
+   ===================================================================== */
+:root{
+  --ink:#161616; --paper:#fbfbfb; --cream:#ffffff; --green:#E2F04A; --peach:#f3c49a; --tape:#ffffff;
+  --plum:#161616; --rust:#b3261e; --tan:#d8d8d8; --mint:#E2F04A; --okgreen:#2e6b2a;
+  --muted:#5a5a5a; --line:#d8d8d8; --soft:#ececec; --edge:#b5b5b5; --dash:#cfcfcf; --shadow-btn:transparent;
+  --display:'Inter',system-ui,-apple-system,sans-serif; --serif:var(--display); --mono:var(--display); --body:var(--display);
+  --r:16px;
+  --bg:#e3e3e3; --surf:#f1f1f1; --hi:#E2F04A; --faint:#7a7a7a;
+  --glass-bg:rgba(255,255,255,.58);
+  --glass-fx:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(0,0,0,.04),0 10px 30px -8px rgba(0,0,0,.16);
+  --doto:'Doto',ui-monospace,monospace;
+}
+html{background:#d6d6d6}
+body{background:var(--bg);color:var(--ink);box-shadow:none;letter-spacing:-.005em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.glassy,.composer,.me,.hbtn,.glassbtn,.modal .x{background:var(--glass-bg);-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);
+  box-shadow:var(--glass-fx);border:1px solid rgba(255,255,255,.75)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glassy,.composer,.me,.hbtn,.glassbtn,.modal .x{background:#f7f7f7}}
+.doto{font-family:var(--doto);font-weight:700;letter-spacing:.02em;line-height:1}
+
+/* --- Intestazione: "Ciao, nome" + profilo, poi tre parole grandi --- */
+#top{position:static;background:none;color:var(--ink);min-height:0;gap:8px;padding:calc(14px + env(safe-area-inset-top)) 16px 4px}
+.hi{flex:1;min-width:0;min-height:44px;text-align:left;font:400 22px/1.2 var(--display);letter-spacing:-.025em;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me{width:44px;height:44px;border-radius:50%;color:var(--ink);font:500 14px var(--display);display:grid;place-items:center;flex:none}
+.hbtn{color:var(--ink);box-shadow:var(--glass-fx);width:44px;height:44px}
+.hbtn .pip{background:var(--hi);border-color:#fff}
+#ask-btn{display:none!important}
+#tabbar{position:static;transform:none;left:auto;bottom:auto;width:auto;max-width:none;background:none;border-radius:0;
+  display:flex;gap:20px;padding:2px 16px 6px;overflow-x:auto;scrollbar-width:none}
+#tabbar::-webkit-scrollbar{display:none}
+#tabbar button{flex-direction:row;align-items:flex-start;gap:3px;min-height:44px;padding:0;border-radius:0;background:none;
+  color:var(--faint);font:400 29px/1.2 var(--display);letter-spacing:-.035em;white-space:nowrap}
+#tabbar button.on{background:none;color:var(--ink)}
+#tabbar button svg{display:none}
+#tabbar .tb{position:static;margin-top:3px}
+.tb{background:var(--hi);color:var(--ink);font:600 11px var(--display);min-width:20px;height:20px;border-radius:10px}
+
+/* --- Pagine --- */
+.pg{flex:1;padding:4px 16px calc(120px + env(safe-area-inset-bottom))}
+.sec-h{margin:20px 2px 12px}
+.sec-h:first-child{margin-top:10px}
+.sec-h h2{font:400 20px/1.3 var(--display);letter-spacing:-.02em}
+.sec-h p{font-size:12px;color:var(--muted);margin-top:2px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.plist:empty{display:none}
+.plist + .plist{margin-top:8px}
+.prow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 12px 6px 8px;border-radius:20px;background:var(--surf);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75);text-align:left;color:var(--ink)}
+button.prow:active,.turn:active,.mcard:active{transform:scale(.98)}
+.pcheck,.tcheck{position:relative;width:44px;height:44px;display:grid;place-items:center;flex:none;color:transparent;border-radius:50%}
+.pcheck::before,.tcheck::before{content:'';position:absolute;inset:10px;border-radius:50%;border:1.5px solid #9a9a9a;background:rgba(255,255,255,.55);transition:background .15s,transform .12s}
+.pcheck svg,.tcheck svg{position:relative;width:14px;height:14px;stroke-width:2.6}
+.pcheck.on{color:var(--hi)}
+.pcheck.on::before{background:var(--ink);border-color:var(--ink)}
+.pcheck:active::before,.tcheck:active::before{transform:scale(.85)}
+.pic{width:34px;height:34px;margin:0 5px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fff;color:var(--ink)}
+.pic svg{width:17px;height:17px;stroke-width:1.8}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}
+.pmain b{font:400 15px/1.3 var(--display);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pmain small{font-size:12px;line-height:1.35;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow.done .pmain b{text-decoration:line-through;color:var(--muted)}
+.prow .x{margin:-6px -6px -6px 0}
+.chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font:500 11px/16px var(--display);background:rgba(255,255,255,.8);
+  color:var(--muted);border:1px solid rgba(255,255,255,.95);white-space:nowrap;flex:none}
+.chip.fluo{background:var(--hi);color:var(--ink);border-color:transparent}
+.glassbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;color:var(--ink);font:500 14px var(--display)}
+.more{margin:12px 0 0}
+
+/* --- Sfumature dei turni (una per turno) --- */
+.g-cucina{background:radial-gradient(120% 90% at 25% 0%,#f3c49a 0%,rgba(243,196,154,0) 55%),radial-gradient(90% 120% at 60% 55%,#9ad66a 0%,rgba(154,214,106,0) 70%),radial-gradient(80% 90% at 0% 100%,#2f7d2e 0%,rgba(47,125,46,0) 75%),#79b456}
+.g-mer{background:radial-gradient(55% 65% at 62% 55%,#f6b04a 0%,#f08f3c 40%,rgba(240,143,60,0) 80%),radial-gradient(80% 80% at 0% 0%,#9fb4d8 0%,rgba(159,180,216,0) 70%),#bcc6d6}
+.g-we{background:radial-gradient(90% 60% at 50% 0%,#f7c1d6 0%,rgba(247,193,214,0) 70%),radial-gradient(70% 70% at 50% 62%,#e0457f 0%,rgba(224,69,127,0) 78%),radial-gradient(60% 50% at 95% 100%,#f19a7f 0%,rgba(241,154,127,0) 75%),#e57fa8}
+.g-riposo{background:radial-gradient(90% 60% at 40% 0%,#e3a6d6 0%,rgba(227,166,214,0) 70%),radial-gradient(70% 70% at 62% 62%,#c14e9e 0%,rgba(193,78,158,0) 78%),radial-gradient(70% 60% at 8% 100%,#7f52a0 0%,rgba(127,82,160,0) 75%),#b064a6}
+
+/* Turno come riga (in Oggi): piccola, colorata, un tocco sul cerchio = fatto */
+.turn{position:relative;display:flex;align-items:center;gap:8px;min-height:76px;padding:8px 18px 8px 6px;border-radius:28px;color:#fff;
+  text-shadow:0 1px 10px rgba(0,0,0,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.45)}
+.turn .tcheck::before{border-color:rgba(255,255,255,.95);background:rgba(255,255,255,.22)}
+.turn .tcheck.on{color:var(--ink)}
+.turn .tcheck.on::before{background:#fff}
+.turn .tmain{flex:1;min-width:0;min-height:56px;display:flex;flex-direction:column;justify-content:center;text-align:left;color:inherit}
+.turn .tmain b{font:500 17px/1.25 var(--display);letter-spacing:-.02em}
+.turn .tmain small{font-size:12px;opacity:.95}
+.turn .doto{font-size:28px;flex:none}
+.turn.done{opacity:.72}
+.turn.static .tcheck{pointer-events:none}
+
+/* Pulizie: le card dei turni della settimana, 2 per riga */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcard{height:128px;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;color:#fff;
+  text-shadow:0 1px 10px rgba(0,0,0,.2);box-shadow:inset 0 1px 1px rgba(255,255,255,.45);text-align:center}
+.mcard .m-lab{font:500 12px var(--display)}
+.mcard .doto{font-size:42px}
+.mcard .m-cap{font-size:12px;opacity:.95;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcard.mine{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 0 0 2.5px var(--ink)}
+.pend{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:28px;background:var(--surf);margin-bottom:12px}
+.pend small{display:block;font-size:13px;color:var(--muted)}
+.pend-n{display:flex;align-items:flex-start;gap:4px;margin:6px 0}
+.pend-n .doto{font-size:40px}
+.pend b{font:400 13px var(--display)}
+.slider{position:relative;width:132px;height:40px;flex:none}
+.slider span{position:absolute;top:0;font-size:10px;color:var(--muted)}
+.slider .s-r{right:0}
+.slider .track{position:absolute;left:6px;right:6px;top:25px;height:2px;background:rgba(154,154,154,.6)}
+.slider .dot0{position:absolute;left:0;top:20px;width:12px;height:12px;border-radius:50%;background:var(--hi)}
+.slider .knob{position:absolute;right:0;top:15px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:var(--glass-fx)}
+
+/* Aggiunta veloce in vetro, fissa in basso */
+.composer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:25;width:calc(100% - 32px);max-width:528px;
+  display:flex;align-items:center;gap:10px;height:58px;padding:0 8px 0 18px;border-radius:999px;background:rgba(255,255,255,.74)}
+.composer input{flex:1;min-width:0;border:0;background:none;outline:none;font:400 16px var(--display);color:var(--ink)}
+.composer input::placeholder{color:var(--muted)}
+.q-plus{color:var(--muted);flex:none}
+.q-plus svg{width:18px;height:18px}
+.q-send{width:42px;height:42px;border-radius:50%;background:var(--hi);color:var(--ink);display:grid;place-items:center;flex:none}
+.q-send svg{width:18px;height:18px}
+body.quick-on::after{content:'';position:fixed;left:0;right:0;bottom:0;height:110px;pointer-events:none;z-index:24;
+  background:linear-gradient(rgba(227,227,227,0),rgba(227,227,227,.92) 55%,#e3e3e3)}
+body.quick-on .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+
+/* "Cosa include": da leggere, non da spuntare */
+.p-sub{font-size:13px;color:var(--muted);margin:-10px 2px 16px}
+.incl{list-style:none;background:var(--surf);border-radius:28px;padding:8px 18px}
+.incl li{display:flex;align-items:center;gap:12px;min-height:40px;font-size:15px}
+.incl li::before{content:'';width:5px;height:5px;border-radius:50%;background:#9a9a9a;flex:none}
+.p-actions{display:flex;gap:10px;margin-top:16px;align-items:center}
+.p-actions .btn{flex:1;width:auto;margin:0}
+.p-actions .glassbtn{min-height:52px}
+.recent{margin-top:16px}
+.recent summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:1px dashed #c4c4c4;
+  font-size:14px;color:var(--muted);cursor:pointer;list-style:none}
+.recent summary::-webkit-details-marker{display:none}
+.recent summary .sp{flex:1}
+.recent summary svg{width:18px;height:18px;transition:transform .2s}
+.recent[open] summary svg{transform:rotate(90deg)}
+.recent .plist{margin-top:8px}
+.recent .link{display:inline-block;margin:10px 4px 0}
+
+/* --- Pezzi già esistenti, rimessi nel nuovo stile --- */
+.lbl{font:500 12px var(--display);text-transform:none;letter-spacing:0}
+.field input,.field select,.field textarea,.slotrow select,.split-in,.inline-add input{border-radius:16px;border:1px solid #c9c9c9;background:var(--paper)}
+.field input:focus,.field select:focus,.field textarea:focus,.inline-add input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(22,22,22,.08)}
+.chips span{border-radius:999px;border:1px solid #c9c9c9;background:var(--surf);font-weight:500}
+.chips input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn,.pill,.cf-btn,.add-btn,.pbtn,.mini,.inline-add button,.minb,.opt{border-radius:999px;box-shadow:none}
+.btn{width:100%;font:500 16px var(--display);min-height:52px;color:#fff}
+.btn.soft{background:var(--surf);color:var(--ink);border:0}
+.add-btn{font:500 15px var(--display);min-height:44px;color:#fff}
+.add-btn svg{color:var(--hi)}
+.mini{font-weight:500}
+.mini.light{background:#fff;border:0;color:var(--ink)}
+.note{border-radius:16px;background:var(--surf);border:0}
+.auth-card{border:0;box-shadow:none;border-radius:32px;background:var(--surf)}
+.logo{font:400 28px/1 var(--display);font-style:normal;letter-spacing:-.03em}
+.logo svg{display:none}
+.seg{border:0;background:#d8d8d8;border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;border:0!important;border-radius:999px;font-weight:500}
+.seg button.on{background:#fff;color:var(--ink)}
+.hero{padding:6px 16px 6px}
+.hero h1{font:400 30px/1.1 var(--display);font-stretch:normal;letter-spacing:-.03em}
+.backlink{font-size:14px;color:var(--muted);text-decoration:none}
+.sheet{padding:8px 16px calc(40px + env(safe-area-inset-bottom))}
+.row-title h2,.grp-h,.poll h3{font:400 20px/1.25 var(--display);letter-spacing:-.02em}
+.rows{border-top:0;background:var(--surf);border-radius:24px;padding:0 14px}
+.row{border-top:1px solid var(--line)}
+.rt{font:400 16px/1.25 var(--display)}
+.list,#board,#notes,.card,.poll,.dlist,.shift,.rota,.req,.glass,.receipt,.postit,.postit.rest{border:0;border-radius:24px;background:var(--surf);box-shadow:none;transform:none}
+.postit::before,.pi-mascot,.receipt::after{display:none}
+.req.out{background:var(--soft)}
+.req-actions .mini{min-height:40px}
+.pi-lab,.badge{font:500 11px var(--display);text-transform:none;letter-spacing:0;border-radius:999px}
+.pi-lab{background:var(--hi);color:var(--ink)}
+.pi-t{font:400 26px/1.15 var(--display);text-transform:none;font-stretch:normal;letter-spacing:-.03em}
+.badge{background:#fff}
+.badge.ok{background:var(--hi)}
+.badge.late{background:var(--rust);color:#fff}
+.rota-row.cur{background:rgba(226,240,74,.45)}
+.rota-row.head,.rota-row .wk{font:500 11px var(--display);text-transform:none}
+.avatar{border:0;font:500 15px var(--display)}
+.who-chip .avatar,.avatar.sm{border:0}
+.rc-v,.bath-big{font-family:var(--doto);font-weight:700;font-stretch:normal;letter-spacing:.02em}
+.overlay{background:rgba(0,0,0,.28)}
+.modal{background:var(--bg);border-top:0;border-radius:40px 40px 0 0;padding:28px 16px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.modal::before{background:#b5b5b5}
+.modal-head h3{font:400 26px/1.15 var(--display);font-stretch:normal;letter-spacing:-.03em}
+.modal .x{width:40px;height:40px;margin:0;color:var(--ink)}
+.cf-btn{border:0;background:var(--surf)}
+.cf-btn.primary{background:var(--ink);color:#fff}
+.toast{border-radius:999px;background:var(--ink);color:#fff}
+.t-undo{color:var(--hi)}
+.skeleton{border-radius:20px;background:linear-gradient(90deg,#d8d8d8,#ececec,#d8d8d8);background-size:200% 100%}
+.empty{font-size:14px}
+.auth-link{font-weight:500;color:var(--muted)}
+.auth-msg,.form-msg{font-weight:500}
+@media (prefers-reduced-transparency:reduce){.glassy,.composer,.me,.hbtn,.glassbtn,.modal .x{background:#f7f7f7;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -493,14 +695,21 @@ body.sheet-open .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
 <!-- APP -->
 <div id="app" class="app" hidden>
   <header id="top" hidden>
-    <button class="brand" type="button" data-a="go:home" aria-label="Via Frejus, torna a Oggi"><span id="brand-mark" style="display:contents"></span><span>Via Frejus</span></button>
+    <button class="hi" type="button" data-a="go:home" id="hi">Ciao</button>
     <button class="hbtn" id="notif-bell" type="button" data-a="notif" aria-label="Attiva le notifiche" hidden><span id="bell-ic" style="display:contents"></span><span class="pip"></span></button>
     <button class="hbtn" id="ask-btn" type="button" data-a="ask" aria-haspopup="dialog" aria-label="Cosa ti serve?"></button>
-    <button class="me" id="me-btn" type="button" data-a="me" aria-haspopup="dialog" aria-label="Il tuo profilo"></button>
+    <button class="me" id="me-btn" type="button" data-a="me" aria-haspopup="dialog" aria-label="Il tuo profilo e le altre sezioni"></button>
   </header>
-  <div id="view"></div>
   <nav id="tabbar" aria-label="Sezioni" hidden></nav>
+  <div id="view"></div>
 </div>
+
+<!-- AGGIUNTA VELOCE: sempre in basso su Oggi e Da fare. Scrivi e premi invio. -->
+<form class="composer" id="quick" autocomplete="off" hidden>
+  <span class="q-plus" aria-hidden="true"></span>
+  <input id="quick-in" maxlength="60" enterkeyhint="send" placeholder="Aggiungi una cosa da fare" aria-label="Aggiungi una cosa da fare">
+  <button class="q-send" type="submit" aria-label="Aggiungi"></button>
+</form>
 
 <!-- COSA TI SERVE: il pulsante in alto apre un pannello che trasforma una frase in un'azione -->
 <div class="overlay ask-ov" id="ask" hidden>
@@ -536,7 +745,7 @@ body.sheet-open .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
 
 <script>
 /* ====== VERSIONE ====== */
-const VERSIONE = 'HOUSEMATES_V2_09_01';
+const VERSIONE = 'HOUSEMATES_V2_10_00';
 
 /* ====== CONFIGURAZIONE SUPABASE ====== */
 const SUPABASE_URL = 'https://vbxxbxtknnxnodicvwsp.supabase.co';
@@ -575,6 +784,7 @@ const I = {
   cal: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
   bagnoic: svg('<path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>'),
   plus: svg('<path d="M12 5v14M5 12h14"/>'),
+  up: svg('<path d="m5 12 7-7 7 7M12 19V5"/>'),
   check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   x: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
   back: svg('<path d="m15 5-7 7 7 7"/>'),
@@ -586,7 +796,8 @@ const I = {
   people: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-2.5-5"/>')
 };
 const GUEST_OK = ['home', 'bagno', 'consigli'];
-const TABS_USER = [{id:'home', label:'Oggi', icon:I.sun}, {id:'faccende', label:'Turni', icon:I.cal}, {id:'spesa', label:'Spesa', icon:I.cart}, {id:'casa', label:'Casa', icon:I.home}];
+/* Tre sezioni e basta. Soldi, Bacheca, Decisioni, Ospiti, Consigli e Bagno si aprono dal profilo (in alto a destra). */
+const TABS_USER = [{id:'home', label:'Oggi', icon:I.sun}, {id:'faccende', label:'Pulizie', icon:I.cal}, {id:'spesa', label:'Da fare', icon:I.chores}];
 const TABS_GUEST = [{id:'home', label:'Oggi', icon:I.sun}, {id:'bagno', label:'Bagno', icon:I.bagnoic}, {id:'consigli', label:'Consigli', icon:I.star}];
 const tabsNow = () => isGuest() ? TABS_GUEST : TABS_USER;
 const badges = {};
@@ -603,7 +814,7 @@ const reBadge = () => Object.keys(badges).forEach(k => setBadge(k, badges[k]));
 /* ====== UTILITÀ ====== */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COLORS = ['#EDB496','#CCEDBE','#EED3AA','#D8C6B7','#E8BFD3','#91F5AF'];   // palette Via Frejus: tinte chiare, iniziali in Inchiostro
+const COLORS = ['#c9d6f2','#f2c9dd','#f5dcb8','#cfe7c4','#e5d0ee','#eef3a6'];   // tinte chiare, iniziali in nero
 const colorOf = id => { let h = 0; for (const c of String(id)) h = (h*31 + c.charCodeAt(0))|0; return COLORS[Math.abs(h) % COLORS.length]; };
 const initials = n => (n || '?').trim().split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase();
 const nm = id => profiles[id] ? profiles[id] + (guestIds.has(id) ? ' (ospite)' : '') : 'Qualcuno';
@@ -674,7 +885,7 @@ $('#toast').onclick = e => {
   if (u && e.target.closest('.t-undo')) u();
 };
 
-$('#logo1').innerHTML = I.mark; $('#brand-mark').innerHTML = I.mark; $('#ask-btn').innerHTML = I.spark; $('#bell-ic').innerHTML = I.bell; $('#m-close').innerHTML = I.x; $('#ask-close').innerHTML = I.x;
+$('#logo1').innerHTML = I.mark; $('.q-plus').innerHTML = I.plus; $('.q-send').innerHTML = I.up; $('#quick').onsubmit = e => quickAdd(e); $('#ask-btn').innerHTML = I.spark; $('#bell-ic').innerHTML = I.bell; $('#m-close').innerHTML = I.x; $('#ask-close').innerHTML = I.x;
 
 /* ====== STATO ====== */
 let me = null, profiles = {}, guestIds = new Set(), admins = new Set(), tab = 'home', mode = 'login', channel = null, bathDay = today();
@@ -777,6 +988,7 @@ function showAuth(){
   closeModal(); closeConfirm(); closeAsk();
   tab = 'home';
   $('#app').hidden = true; $('#top').hidden = true; $('#tabbar').hidden = true; $('#auth').hidden = false;
+  $('#quick').hidden = true; document.body.classList.remove('quick-on');
   setMode('login');
 }
 const logout = () => customConfirm(isGuest() ? 'Se esci il tuo nickname sparisce e dovrai rientrare come nuovo ospite. Uscire?' : 'Vuoi uscire dall’account?', () => sb.auth.signOut());
@@ -817,7 +1029,7 @@ async function loadProfiles(){
 /* Schermata di attesa per chi si è appena registrato */
 function showPending(){
   pending = true;
-  $('#top').hidden = true; $('#tabbar').hidden = true; closeModal(); closeAsk();
+  $('#top').hidden = true; $('#tabbar').hidden = true; $('#quick').hidden = true; document.body.classList.remove('quick-on'); closeModal(); closeAsk();
   const no = stati[me.id] === 'rifiutato';
   $('#view').innerHTML = `<main class="auth"><div class="auth-card">
     <div class="logo">${I.mark}Via Frejus</div>
@@ -839,15 +1051,19 @@ async function recheck(manual){
   if (manual) toast('Ancora in attesa di risposta');
 }
 
-/* Barra in basso: Oggi, Turni, Spesa, Casa (gli ospiti: Oggi, Bagno, Consigli). Le altre sezioni stanno sotto Casa. */
+/* In alto: "Ciao, nome" e il profilo; sotto tre parole grandi: Oggi, Pulizie, Da fare (gli ospiti: Oggi, Bagno, Consigli).
+   Le altre sezioni si aprono dal profilo. */
+const firstName = () => (profiles[me.id] || '').trim().split(/\s+/)[0] || 'ospite';
 function renderNav(){
   const on = !!me && !pending;
   $('#top').hidden = !on; $('#tabbar').hidden = !on;
+  const quick = on && !isGuest() && ['home', 'spesa'].includes(tab);
+  $('#quick').hidden = !quick; document.body.classList.toggle('quick-on', quick);
   if (!on) return;
   const tabs = tabsNow(), ids = tabs.map(t => t.id);
-  const cur = ids.includes(tab) ? tab : (isGuest() ? 'home' : 'casa');
-  $('#tabbar').style.setProperty('--n', tabs.length);
-  $('#tabbar').innerHTML = tabs.map(t => `<button type="button" data-a="go:${t.id}" class="${t.id === cur ? 'on' : ''}" ${t.id === cur ? 'aria-current="page"' : ''}>${t.icon}<span>${t.label}</span><i class="tb" id="b-${t.id}" aria-hidden="true"></i></button>`).join('');
+  const cur = ids.includes(tab) ? tab : '';
+  $('#tabbar').innerHTML = tabs.map(t => `<button type="button" data-a="go:${t.id}" class="${t.id === cur ? 'on' : ''}" ${t.id === cur ? 'aria-current="page"' : ''}><span>${t.label}</span><i class="tb" id="b-${t.id}" aria-hidden="true"></i></button>`).join('');
+  $('#hi').textContent = `Ciao, ${firstName()}`;
   $('#me-btn').textContent = initials(profiles[me.id]);
   reBadge(); drawNotifBtn();
 }
@@ -872,9 +1088,9 @@ const LOAD = {
 /* Cache visiva: tornando su una schermata si vede subito com'era, poi si aggiorna in silenzio.
    Così non c'è più il salto "vuoto -> contenuto" che sembrava uno scatto. */
 const CACHE_IDS = {
-  home: ['duty','cal','st-board','highlights','bath','joinreq'],
+  home: ['duty','highlights','news','home-todo','joinreq'],
   casa: ['st-money','casa-bath','st-board','st-poll','casa-guests'],
-  faccende: ['inbox','chore-week','rota'],
+  faccende: ['inbox','chore-week','next-turn','rota'],
   soldi: ['money-hero','refunds','debts','exp-list'],
   bagno: ['bath','slots'],
   bacheca: ['board']
@@ -905,7 +1121,7 @@ function refresh(){ if (me && !pending) LOAD[tab](); }
 function hero(title, { action = '', sub = '', extra = '' } = {}){
   const back = !tabsNow().some(t => t.id === tab) && tab !== 'home';
   return `<section class="hero">
-    ${back ? `<button class="backlink" data-a="go:${isGuest() ? 'home' : 'casa'}">← ${isGuest() ? 'Oggi' : 'Casa'}</button>` : ''}
+    ${back ? `<button class="backlink" data-a="go:home">← Oggi</button>` : ''}
     <div class="hero-row"><h1>${esc(title)}</h1>${action}</div>
     ${sub ? `<p class="sub">${sub}</p>` : ''}${extra}
   </section>`;
@@ -1045,7 +1261,6 @@ const todayTop = () => {
 function renderGuestHome(){
   $('#view').innerHTML = `
     <section class="today">
-      ${todayTop()}
       <div class="postit rest"><div class="pi-body"><span class="pi-lab">Ospite</span>
         <p class="pi-t" style="font-size:var(--t-title);text-transform:none;font-stretch:90%">Qui puoi prenotare il bagno e lasciare un consiglio sulla casa.</p></div></div>
       <div class="rows">${BAGNO_STATO ? bathRow
@@ -1056,27 +1271,38 @@ function renderGuestHome(){
   loadBath();
 }
 const rowBtn = (id, go, icon, name) => `<button class="row" id="${id}" data-a="go:${go}"><span class="ri">${icon}</span><span class="rt">${name}<span class="rs">…</span></span><span class="rv"></span></button>`;
+/* Oggi: entri e vedi tutto quello che devi fare tu, in una lista sola.
+   Il turno di pulizia è una riga come le altre: un tocco sul cerchio quando hai finito (niente passaggi da spuntare). */
 function renderHome(){
   if (isGuest()) return renderGuestHome();
   $('#view').innerHTML = `
-    <section class="today">
-      ${todayTop()}
+    <section class="pg">
       <div class="inbox" id="joinreq"></div>
-      <div id="duty"><div class="postit rest"><div class="skeleton"></div></div></div>
-      <div class="rows">
-        <div class="hl" id="highlights"></div>
-        ${BAGNO_STATO ? bathRow : ''}
-        ${rowBtn('st-board', 'bacheca', I.board, 'Bacheca')}
-      </div>
-      <h2 class="cal-h">In arrivo</h2>
-      <div class="cal" id="cal"></div>
-    </section><div style="height:calc(120px + env(safe-area-inset-bottom))"></div>`;
+      <div class="sec-h"><h2>Le tue cose</h2><p id="mine-sub">Tocca il cerchio quando hai fatto</p></div>
+      <div class="plist" id="duty"><div class="skeleton"></div></div>
+      <div class="plist" id="highlights"></div>
+      <div class="plist" id="news"></div>
+      <div class="sec-h"><h2>Per la casa</h2><p>Chiunque può farle</p></div>
+      <div class="plist" id="home-todo"><div class="skeleton"></div></div>
+      <button class="glassbtn more" data-a="go:spesa" id="home-more" hidden>Vedi tutte</button>
+    </section>`;
   loadHome();
 }
 function loadHome(){
   if (isGuest()) return loadBath();
-  loadDuty(); loadHighlights(); loadBath(); loadHomeBoard(); drawNotifBtn();
+  loadDuty(); loadHighlights(); loadHomeNews(); loadShop(); drawNotifBtn();
   loadProfiles().then(drawJoinReq);
+}
+/* Avvisi nuovi in bacheca: compaiono in Oggi solo se non li hai ancora visti */
+async function loadHomeNews(){
+  const err = await fetchBoard();
+  const el = $('#news'); if (!el || err) return;
+  const unseen = cache.board.filter(a => a.user_id !== me.id && !(a.avvisi_visti || []).some(x => x.user_id === me.id));
+  setBadge('bacheca', unseen.length);
+  el.innerHTML = unseen.length ? `<button class="prow" data-a="go:bacheca"><span class="pic">${I.board}</span>
+    <span class="pmain"><b>${unseen.length === 1 ? 'Un avviso nuovo in bacheca' : `${unseen.length} avvisi nuovi in bacheca`}</b>
+    <small>${esc(nm(unseen[0].user_id))}: ${esc(unseen[0].testo)}</small></span><span class="chip fluo">Leggi</span></button>` : '';
+  updateMineSub();
 }
 
 /* Casa: le sezioni in tre gruppi, ognuna con il suo stato aggiornato (non una descrizione fissa).
@@ -1154,12 +1380,22 @@ function openMe(){
   openPanel('Profilo', `<div class="me-id">${avatar(me.id)}<div class="item-main">
       <div class="item-title">${esc(profiles[me.id] || 'Ospite')}</div>
       <div class="item-sub">${role}${me.email ? `<br>${esc(me.email)}` : ''}</div></div></div>
+    ${guest ? '' : `<span class="lbl" style="margin:0 2px 8px">Altro</span><div class="rows" style="margin-bottom:16px">${[
+      ['soldi', I.wallet, 'Soldi', 'Spese divise e chi deve a chi'],
+      ['bacheca', I.board, 'Bacheca', 'Avvisi per tutti'],
+      ['decisioni', I.vote, 'Decisioni', 'Voti tra coinquilini'],
+      ['ospiti', I.guests, 'Ospiti', 'Chi viene a stare da voi'],
+      ['consigli', I.star, 'Consigli', 'Recensioni sulla casa'],
+      ['bagno', I.bagnoic, 'Bagno', 'Prenota una fascia oraria']
+    ].map(([g, ic, t, s]) => `<button type="button" class="row" data-a="go:${g}"><span class="ri">${ic}</span><span class="rt">${t}<span class="rs">${s}</span></span>${
+      g === 'soldi' || g === 'bacheca' || g === 'decisioni' ? `<i class="tb" id="b-${g}" aria-hidden="true"></i>` : ''}<span class="chev">${I.chev}</span></button>`).join('')}</div>`}
     <div class="rows">
       ${guest ? '' : notif}
       ${isAdmin() ? `<button type="button" class="row" data-a="go:gestione"><span class="ri">${I.gear}</span><span class="rt">Gestione casa<span class="rs">Giro, checklist, coinquilini</span></span><span class="chev">${I.chev}</span></button>` : ''}
       <button type="button" class="row" data-a="logout"><span class="ri">${I.logout}</span><span class="rt">Esci<span class="rs">${guest ? 'Il tuo nickname sparisce' : 'Rientri con email e password'}</span></span></button>
     </div>
     ${guest ? '' : `<p class="ver">${VERSIONE}</p>`}`);
+  reBadge();
 }
 
 /* Richieste di ingresso di chi si è registrato */
@@ -1188,34 +1424,82 @@ async function loadDuty(){
   if (err) { el.innerHTML = `<div class="postit rest"><div class="pi-body"><span class="pi-lab">Pulizie</span><p class="pi-d" style="margin-top:12px">${esc(errMsg(err))}</p></div></div>`; return; }
   drawDuty(); drawCal();
 }
-const passoCorto = p => String(p).split(/[:,(]/)[0].trim();
+/* Un turno = una cosa sola: o è fatto o no. Il colore dice quale turno è, la scritta a puntini entro quando. */
+const SLOT_CLS = { 'mer-bagno':'g-mer', 'we-bagno':'g-we', 'we-cucina':'g-cucina' };
+const SLOT_TITOLO = { 'mer-bagno':'Pulire il bagno', 'we-bagno':'Pulire bagno e corridoio', 'we-cucina':'Pulire la cucina' };
+const SLOT_CORTO = { 'mer-bagno':'Bagno mer', 'we-bagno':'Bagno weekend', 'we-cucina':'Cucina' };
+const wd = iso => new Date(iso + 'T00:00').toLocaleDateString('it-IT', { weekday:'long' });
+const wdShort = iso => new Date(iso + 'T00:00').toLocaleDateString('it-IT', { weekday:'short' }).replace('.', '').slice(0, 3).toUpperCase();
+const dayDoto = s => s.done ? 'OK' : s.status === 'late' ? '!' : wdShort(s.a);
+function whenText(s){
+  if (s.done) return 'Fatto, grazie';
+  if (s.status === 'late') return `In ritardo, era ${s.da === s.a ? wd(s.a) : 'il weekend'}`;
+  if (s.status === 'now') return s.a === today() ? 'Entro stasera' : `Entro ${wd(s.a)}`;
+  return cap(shortWhen(s.mon, s.sid));
+}
+function turnRow(s){
+  const lab = SLOT_TITOLO[s.sid];
+  return `<div class="turn ${SLOT_CLS[s.sid]} ${s.done ? 'done' : ''}">
+    <button class="tcheck ${s.done ? 'on' : ''}" data-a="tdone:${s.mon},${s.sid}" aria-pressed="${s.done}" aria-label="${s.done ? 'Riapri' : 'Fatto'}: ${esc(lab)}">${I.check}</button>
+    <button class="tmain" data-a="turn:${s.mon},${s.sid}"><b>${esc(lab)}</b><small>Il tuo turno · ${esc(whenText(s).toLowerCase())}</small></button>
+    <span class="doto" aria-hidden="true">${dayDoto(s)}</span></div>`;
+}
 function drawDuty(){
   const el = $('#duty'); if (!el) return;
-  const mon = thisMonday(), all = weekShifts(mon);
-  const todo = all.filter(s => s.who === me.id && !s.done);
-  const first = todo.find(s => s.status === 'now') || todo.find(s => s.status === 'late') || todo[0];
-  if (!first) {
-    const mine = all.some(s => s.who === me.id);
-    const nx = mine || !attivo(mon) ? null : nextShiftOf(me.id);
-    const ttl = mine ? 'Turni fatti, grazie' : !attivo(mon) ? `Le pulizie partono lunedì ${dayMon(ROT_INIZIO)}` : 'Questa settimana riposi';
-    el.innerHTML = `<div class="postit rest"><div class="pi-body"><span class="pi-lab" style="background:var(--ink)">Pulizie</span>
-      <p class="pi-t" style="font-size:var(--t-display-s);text-transform:none;font-stretch:80%">${esc(ttl)}</p>
-      ${nx ? `<p class="pi-d">Il tuo prossimo turno: ${esc(shiftLabel(nx.mon, nx.sid))}</p>` : `<p class="pi-d">${fmtDays(mon, addDays(mon, 6))}</p>`}
-      <div class="pi-btns"><button class="pbtn" data-a="go:faccende">Vedi i turni</button></div></div></div>`;
-    return;
+  const mon = thisMonday(), mine = weekShifts(mon).filter(s => s.who === me.id);
+  if (mine.length) el.innerHTML = mine.map(turnRow).join('');
+  else {
+    const nx = attivo(mon) ? nextShiftOf(me.id) : null;
+    el.innerHTML = `<div class="turn g-riposo static"><span class="tcheck on" aria-hidden="true">${I.check}</span>
+      <span class="tmain"><b>${attivo(mon) ? 'Questa settimana riposi' : 'Le pulizie non sono ancora partite'}</b>
+      <small>${nx ? `Prossimo turno: ${esc(SLOT_CORTO[nx.sid].toLowerCase())}, ${esc(shortWhen(nx.mon, nx.sid))}` : 'Nessun turno in vista'}</small></span>
+      <span class="doto" aria-hidden="true">—</span></div>`;
   }
-  const s = first, nxt = s.def.passi.findIndex((_, i) => !s.passi.includes(i));
-  const late = s.status === 'late';
-  const btns = s.status === 'now' && nxt >= 0
-    ? `<button class="pbtn" data-a="step:${s.mon},${s.sid},${nxt}">Fatto: ${esc(passoCorto(s.def.passi[nxt]).toLowerCase())}</button>
-       <button class="pbtn light" data-a="go:faccende">Tutta la checklist</button>`
-    : `<button class="pbtn" data-a="go:faccende">${late ? 'Apri i turni' : 'Vedi la checklist'}</button>`;
-  el.innerHTML = `<div class="postit ${late ? 'late' : ''}"><div class="pi-body">
-      <span class="pi-lab">${late ? 'In ritardo' : 'Tocca a te'}</span>
-      <p class="pi-t">${esc(CHORES[s.task].corto)}</p>
-      <p class="pi-d">${esc(shiftWhen(s.mon, s.sid))}</p>
-      <p class="pi-p">${s.passi.length}/${s.tot} passaggi</p>
-      <div class="pi-btns">${btns}</div></div><div class="pi-mascot" aria-hidden="true"></div></div>`;
+  updateMineSub();
+}
+function updateMineSub(){
+  const el = $('#mine-sub'); if (!el) return;
+  const n = document.querySelectorAll('#duty .turn:not(.done):not(.static), #highlights .prow, #news .prow').length;
+  el.textContent = n ? `${plural(n, 'cosa', 'cose')} per te · tocca il cerchio quando hai fatto` : 'Niente da fare per te, goditela';
+}
+/* Segna tutto il turno come fatto (o lo riapre). Si può annullare per 5 secondi dal messaggio in basso. */
+async function shiftDone(arg){
+  const [mon, sid] = arg.split(','), def = SHIFT[sid]; if (!def) return;
+  if (assigneeOf(mon, sid) !== me.id) return toast('Questo turno non è tuo');
+  const info = shiftInfo(mon, sid);
+  if (info.status === 'next') return toast(`Si segna da ${giornoDi(info.da)}`);
+  const key = mon + '|' + sid, prev = chores.log[key];
+  const before = { settimana: mon, turno: sid, passi: prev?.passi || [], completato_il: prev?.completato_il || null, aggiornato_da: me.id };
+  const row = info.done
+    ? { ...before, passi: [], completato_il: null }
+    : { settimana: mon, turno: sid, passi: def.passi.map((_, i) => i), completato_il: new Date().toISOString(), aggiornato_da: me.id };
+  const save = async r => {
+    chores.log[key] = r; redrawChores();
+    const { error } = await sb.from('chore_log').upsert(r, { onConflict: 'settimana,turno' });
+    if (error) { chores.log[key] = prev; redrawChores(); toast('Errore: ' + errMsg(error)); return false; }
+    return true;
+  };
+  if (!$('#overlay').hidden) closeModal();
+  if (!await save(row)) return;
+  if (info.done) toast('Turno riaperto');
+  else toast(`${SLOT_TITOLO[sid]}: fatto. Grazie!`, () => save(before));
+}
+const redrawChores = () => { drawDuty(); drawChores(); };
+/* "Cosa include": l'elenco del turno da leggere, più Fatto e Chiedi scambio */
+function openTurn(arg){
+  const [mon, sid] = arg.split(','); if (!SHIFT[sid]) return;
+  const s = shiftInfo(mon, sid), mine = s.who === me.id;
+  const pend = chores.swaps.find(w => w.stato === 'attesa' && w.settimana === mon && w.turno === sid);
+  const canSwap = mine && !s.done && s.a >= today() && !pend;
+  openPanel(SLOT_TITOLO[sid], `
+    <p class="p-sub">${mine ? 'Il tuo turno' : `Tocca a ${esc(nm(s.who))}`} · ${esc(whenText(s).toLowerCase())}</p>
+    <ul class="incl">${s.def.passi.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    ${mine ? `<div class="p-actions">
+      ${s.status === 'next' ? `<p class="p-sub" style="margin:0;flex:1">Si segna come fatto da ${esc(giornoDi(s.da))}</p>`
+        : `<button type="button" class="btn" data-a="tdone:${mon},${sid}">${s.done ? 'Riapri il turno' : 'Fatto, tutto pulito'}</button>`}
+      ${canSwap ? `<button type="button" class="glassbtn" data-a="swap:${mon},${sid}">Chiedi scambio</button>` : ''}</div>` : ''}
+    ${pend && mine ? `<p class="note" style="margin-top:14px">Scambio chiesto a ${esc(nm(pend.destinatario))}, in attesa di risposta.
+      <button type="button" class="link" data-a="swcancel:${pend.id}">Ritira</button></p>` : ''}`);
 }
 /* In arrivo: i prossimi turni di casa, dal più vicino */
 function drawCal(){
@@ -1287,8 +1571,9 @@ async function loadHighlights(){
     setBadge('ospiti', gu.data.length);
     if (gu.data.length) rows.push({ icon:I.guests, go:'ospiti', sub:'Ospiti in casa oggi', title: gu.data.map(g => esc(g.nome_ospite)).join(', ') });
   }
-  if (el) el.innerHTML = rows.map(r => `<button class="row" data-a="go:${r.go}"><span class="ri">${r.icon}</span>
-      <span class="rt">${r.title}<span class="rs">${r.sub}</span></span><span class="rv hot">Apri</span></button>`).join('');
+  if (el) el.innerHTML = rows.map(r => `<button class="prow" data-a="go:${r.go}"><span class="pic">${r.icon}</span>
+      <span class="pmain"><b>${r.title}</b><small>${r.sub}</small></span><span class="chip fluo">Apri</span></button>`).join('');
+  updateMineSub();
 }
 
 /* ================= BACHECA (avvisi rapidi) ================= */
@@ -1674,16 +1959,48 @@ async function fetchChoreData(){
   return null;
 }
 
+/* Pulizie: le richieste di scambio in cima, poi una card colorata per ogni turno della settimana (chi e per quando),
+   poi il tuo prossimo turno e il giro delle prossime settimane. */
 function renderFaccende(){
-  $('#view').innerHTML = hero('Turni', { sub: 'Ogni settimana tre turni fatti da tre persone diverse: bagno di mercoledì, bagno del weekend e cucina. Il quarto riposa. Ogni lunedì si scala di un posto, e chi ha fatto la cucina riposa.' }) + `
-    <section class="sheet">
+  $('#view').innerHTML = `
+    <section class="pg">
       <div class="inbox" id="inbox"></div>
-      <div id="chore-week"><div class="skeleton"></div></div>
-      <div class="row-title"><h2>Il giro</h2></div>
+      <div id="chore-week" style="margin-top:10px"><div class="skeleton" style="height:268px"></div></div>
+      <div class="sec-h"><h2>Prossime settimane</h2><p>Il giro scala di un posto ogni lunedì</p></div>
+      <div id="next-turn"></div>
       <div class="rota" id="rota"></div>
-      <p class="hint">Giro di base, senza i cambi turno accettati.</p>
     </section>`;
   loadChores();
+}
+function mcard(s){
+  const mine = s.who === me.id, chi = mine ? 'Tu' : esc((profiles[s.who] || 'Qualcuno').split(' ')[0]);
+  const stato = s.done ? 'fatto' : s.status === 'late' ? 'in ritardo' : `entro ${wd(s.a).slice(0, 3)}`;
+  return `<button class="mcard ${SLOT_CLS[s.sid]} ${mine ? 'mine' : ''}" data-a="turn:${s.mon},${s.sid}"
+      aria-label="${esc(SLOT_CORTO[s.sid])}: ${mine ? 'tu' : chi}, ${stato}">
+    <span class="m-lab">${esc(SLOT_CORTO[s.sid])}${mine ? ' · tu' : ''}</span><span class="doto" aria-hidden="true">${dayDoto(s)}</span>
+    <span class="m-cap">${chi} · ${stato}</span></button>`;
+}
+function restCard(mon){
+  const r = rotation(mon).rest; if (!r.length) return '';
+  const names = r.map(id => id === me.id ? 'Tu' : esc((profiles[id] || 'Qualcuno').split(' ')[0])).join(', ');
+  return `<div class="mcard g-riposo ${r.includes(me.id) ? 'mine' : ''}"><span class="m-lab">Riposo</span><span class="doto" aria-hidden="true">—</span>
+    <span class="m-cap">${names}</span></div>`;
+}
+function nextAfterThisWeek(uid){
+  const base = thisMonday();
+  for (let k = 1; k <= WEEK_MAX; k++) {
+    const mon = addDays(base, 7 * k);
+    if (attivo(mon)) for (const s of SHIFTS) if (assigneeOf(mon, s.id) === uid) return { mon, sid: s.id };
+  }
+  return null;
+}
+function nextHTML(){
+  const nx = nextAfterThisWeek(me.id); if (!nx) return '';
+  const da = shiftStart(nx.mon, nx.sid), n = Math.max(0, daysBetween(today(), da));
+  return `<div class="pend"><div><small>Il tuo prossimo turno</small>
+      <div class="pend-n"><span class="doto">${n}</span><small>${n === 1 ? 'giorno' : 'giorni'}</small></div>
+      <b>${esc(SLOT_CORTO[nx.sid])} · ${esc(shortWhen(nx.mon, nx.sid))}</b></div>
+    <div class="slider" aria-hidden="true"><span>oggi</span><span class="s-r">${esc(dayMon(da))}</span><i class="track"></i><i class="dot0"></i><i class="knob"></i></div></div>`;
 }
 async function loadChores(){
   if (!$('#chore-week')) return;
@@ -1695,19 +2012,13 @@ async function loadChores(){
 function drawChores(){
   if (!$('#chore-week')) return;
   const focus = document.activeElement?.dataset?.a;
-  const mon = addDays(thisMonday(), 7 * weekOff);
-  const lab = weekOff === 0 ? 'Questa settimana' : weekOff === 1 ? 'Prossima settimana' : weekOff === -1 ? 'Settimana scorsa'
-            : weekOff > 0 ? `Tra ${weekOff} settimane` : `${-weekOff} settimane fa`;
+  const mon = thisMonday();
   $('#inbox').innerHTML = inboxHTML();
-  $('#chore-week').innerHTML = `
-    <div class="weeknav">
-      <button class="nb" data-a="wk:-1" aria-label="Settimana precedente" ${weekOff <= WEEK_MIN ? 'disabled' : ''}>${I.back}</button>
-      <div class="wl" aria-live="polite"><b>${lab}</b><span>${fmtDays(mon, addDays(mon, 6))}</span></div>
-      <button class="nb" data-a="wk:1" aria-label="Settimana successiva" ${weekOff >= WEEK_MAX ? 'disabled' : ''}>${I.chev}</button>
-    </div>
-    ${attivo(mon) ? weekShifts(mon).map(shiftCard).join('') : emptyBox(`Nessun turno: le pulizie partono lunedì ${dayMon(ROT_INIZIO)}.`)}`;
-  $('#rota').innerHTML = rotaHTML(mon);
-  document.querySelectorAll('.peek').forEach(d => { if (openPeek.has(d.dataset.k)) d.open = true; });
+  $('#chore-week').innerHTML = attivo(mon)
+    ? `<div class="grid4">${weekShifts(mon).map(mcard).join('')}${restCard(mon)}</div>`
+    : emptyBox(`Nessun turno: le pulizie partono lunedì ${dayMon(ROT_INIZIO)}.`);
+  $('#next-turn').innerHTML = nextHTML();
+  $('#rota').innerHTML = rotaHTML(addDays(mon, 7));
   if (focus) document.querySelector(`[data-a="${focus}"]`)?.focus();
 }
 document.addEventListener('toggle', e => {
@@ -1870,54 +2181,78 @@ async function swapCancel(id){
 }
 
 /* ================= SPESA ================= */
+/* Da fare: una lista sola per tutta la casa, spesa compresa (è la vecchia lista della spesa: stessa tabella).
+   Un tocco sul cerchio = fatta, e per 5 secondi si può annullare. Si aggiunge dalla barra in basso. */
 function renderSpesa(){
   shopSel.clear();
-  $('#view').innerHTML = hero('Spesa', { sub: 'Spunta quello che hai comprato e registra quanto hai speso: finisce in Soldi.' }) + `
-    <section class="sheet">
-      <form class="inline-add" id="shop-add"><input id="shop-input" placeholder="Aggiungi alla lista" maxlength="60" autocomplete="off" enterkeyhint="done"><button type="submit">Aggiungi</button></form>
-      <div class="list" id="shop-list"><div class="skeleton"></div></div>
-      <div id="bought-wrap" hidden>
-        <div class="row-title"><h2>Comprati di recente</h2><button class="link" data-a="clear-bought">Svuota</button></div>
-        <div class="list" id="bought-list"></div>
-      </div>
-    </section>
-    <div class="actionbar" id="shop-bar" hidden><button class="btn" data-a="bought" id="shop-bar-btn"></button></div>`;
-  $('#shop-add').onsubmit = async e => {
-    e.preventDefault();
-    const inp = $('#shop-input'), nome = inp.value.trim(); if (!nome) return;
-    inp.value = '';
-    const { error } = await sb.from('shopping').insert({ nome });
-    if (error) { toast('Errore: ' + errMsg(error)); inp.value = nome; }
-    loadShop();
-  };
+  $('#view').innerHTML = `
+    <section class="pg">
+      <div class="sec-h"><h2>Tutte le cose</h2><p id="todo-sub">Tocca il cerchio quando è fatta</p></div>
+      <div class="plist" id="shop-list"><div class="skeleton"></div></div>
+      <details class="recent" id="bought-wrap" hidden>
+        <summary>Fatte di recente <span class="chip" id="bought-n"></span><span class="sp"></span>${I.chev}</summary>
+        <div class="plist" id="bought-list"></div>
+        <button type="button" class="link" data-a="clear-bought">Svuota le fatte</button>
+      </details>
+    </section>`;
   loadShop();
 }
 async function loadShop(){
-  if (!$('#shop-list')) return;
+  if (!$('#shop-list') && !$('#home-todo')) return;
   const { data, error } = await sb.from('shopping').select('*').order('created_at', { ascending:false });
-  if (!$('#shop-list')) return;
-  if (error) { $('#shop-list').innerHTML = errorBox(error); return; }
+  if (error) { const el = $('#shop-list') || $('#home-todo'); if (el) el.innerHTML = errorBox(error); return; }
+  if (data.some(s => s.aggiunto_da && !profiles[s.aggiunto_da])) await loadProfiles();
   cache.shop = Object.fromEntries(data.map(s => [s.id, s]));
-  for (const id of [...shopSel]) if (!cache.shop[id] || cache.shop[id].comprato) shopSel.delete(id);
-  drawShop();
+  drawTodo();
 }
-function drawShop(){
+const isNew = s => s.aggiunto_da !== me.id && Date.now() - new Date(s.created_at) < 86400000;
+function todoRow(s, x = true){
+  return `<div class="prow">
+    <button class="pcheck" data-a="todo:${s.id}" aria-label="Fatto: ${esc(s.nome)}">${I.check}</button>
+    <span class="pmain"><b>${esc(s.nome)}</b><small>${s.aggiunto_da === me.id ? 'Aggiunta da te' : `Da ${esc(nm(s.aggiunto_da))}`} · ${esc(ago(s.created_at))}</small></span>
+    ${isNew(s) ? '<span class="chip fluo">Nuova</span>' : ''}
+    ${x ? `<button class="x" data-a="sd:${s.id}" aria-label="Togli ${esc(s.nome)} dalla lista">${I.x}</button>` : ''}</div>`;
+}
+const HOME_TODO = 4;   // quante cose della casa si vedono in Oggi
+function drawTodo(){
   const all = Object.values(cache.shop).sort((a, b) => b.created_at.localeCompare(a.created_at));
-  const toBuy = all.filter(s => !s.comprato), bought = all.filter(s => s.comprato).slice(0, 15);
-  $('#shop-list').innerHTML = toBuy.length ? toBuy.map(s => {
-    const sel = shopSel.has(String(s.id));
-    return `<div class="item">
-      <button class="check ${sel ? 'sel' : ''}" data-a="ss:${s.id}" aria-label="Seleziona ${esc(s.nome)}" aria-pressed="${sel}">${I.check}</button>
-      <div class="item-main"><div class="item-title">${esc(s.nome)}</div><div class="item-sub">Aggiunto da ${s.aggiunto_da === me.id ? 'te' : esc(nm(s.aggiunto_da))}</div></div>
-      <button class="x" data-a="sd:${s.id}" aria-label="Togli ${esc(s.nome)} dalla lista">${I.x}</button></div>`;
-  }).join('') : emptyBox('La lista è vuota. Scrivi qui sopra cosa serve in casa.');
-  $('#bought-wrap').hidden = !bought.length;
-  $('#bought-list').innerHTML = bought.map(s => `<div class="item done">
-      <button class="check on" data-a="sback:${s.id}" aria-label="Rimetti in lista ${esc(s.nome)}">${I.check}</button>
-      <div class="item-main"><div class="item-title">${esc(s.nome)}</div></div></div>`).join('');
-  $('#shop-bar').hidden = !shopSel.size;
-  document.body.classList.toggle('bar-on', shopSel.size > 0);
-  $('#shop-bar-btn').textContent = `Ho comprato ${plural(shopSel.size, 'cosa', 'cose')}`;
+  const open = all.filter(s => !s.comprato), done = all.filter(s => s.comprato).slice(0, 15);
+  setBadge('spesa', open.length);
+  const home = $('#home-todo');
+  if (home) {
+    home.innerHTML = open.length ? open.slice(0, HOME_TODO).map(s => todoRow(s, false)).join('')
+      : emptyBox('Niente da fare per la casa. Aggiungi qui sotto.');
+    const more = $('#home-more');
+    if (more) { more.hidden = open.length <= HOME_TODO; more.textContent = `Vedi tutte (${open.length})`; }
+  }
+  if (!$('#shop-list')) return;
+  $('#shop-list').innerHTML = open.length ? open.map(s => todoRow(s)).join('')
+    : emptyBox('Niente da fare. Scrivi qui sotto cosa serve in casa.');
+  $('#todo-sub').textContent = open.length ? `${plural(open.length, 'cosa aperta', 'cose aperte')} · tocca il cerchio quando è fatta` : 'Tutto fatto';
+  $('#bought-wrap').hidden = !done.length;
+  $('#bought-n').textContent = done.length;
+  $('#bought-list').innerHTML = done.map(s => `<div class="prow done">
+      <button class="pcheck on" data-a="sback:${s.id}" aria-label="Rimetti da fare: ${esc(s.nome)}">${I.check}</button>
+      <span class="pmain"><b>${esc(s.nome)}</b></span></div>`).join('');
+}
+const drawShop = drawTodo;
+async function todoDone(id){
+  const it = cache.shop[id]; if (!it) return;
+  it.comprato = true; drawTodo();
+  const { error } = await sb.from('shopping').update({ comprato: true }).eq('id', id);
+  if (error) { it.comprato = false; drawTodo(); return toast('Errore: ' + errMsg(error)); }
+  toast(`Fatto: ${it.nome}`, () => unbuy(id));
+}
+async function quickAdd(e){
+  e.preventDefault();
+  const inp = $('#quick-in'), raw = inp.value.trim(); if (!raw) return;
+  const many = /[,;\n]/.test(raw) ? splitItems(raw) : [];
+  const items = (many.length > 1 ? many : [raw]).map(nome => nome.slice(0, 60));
+  inp.value = '';
+  const { error } = await sb.from('shopping').insert(items.map(nome => ({ nome })));
+  if (error) { inp.value = raw; return toast('Errore: ' + errMsg(error)); }
+  toast(items.length === 1 ? `Aggiunta: ${items[0]}` : `Aggiunte ${items.length} cose`);
+  loadShop();
 }
 function toggleShopSel(id){ shopSel.has(id) ? shopSel.delete(id) : shopSel.add(id); drawShop(); }
 /* Togli dalla lista: sparisce subito, ma per 5 secondi si può annullare dal messaggio in basso */
@@ -1934,6 +2269,7 @@ function deleteShop(id){
   toast(`Tolto dalla lista: ${item.nome}`, () => { annullato = true; clearTimeout(t); cache.shop[id] = item; if ($('#shop-list')) drawShop(); });
 }
 async function unbuy(id){
+  if (cache.shop[id]) { cache.shop[id].comprato = false; drawTodo(); }
   const { error } = await sb.from('shopping').update({ comprato: false }).eq('id', id);
   if (error) toast('Errore: ' + errMsg(error));
   loadShop();
@@ -2684,7 +3020,7 @@ const A = {
   notif: async () => { await askNotif(); if (!$('#overlay').hidden && $('.me-id')) openMe(); },
   joinyes: id => joinAnswer(id, true), joinno: id => joinAnswer(id, false),
   wk: d => { weekOff = Math.max(WEEK_MIN, Math.min(WEEK_MAX, weekOff + Number(d))); drawChores(); },
-  step: toggleStep, swap: swapForm, swcancel: swapCancel,
+  step: toggleStep, swap: swapForm, swcancel: swapCancel, tdone: shiftDone, turn: openTurn, todo: todoDone,
   swyes: id => swapAnswer(id, true), swno: id => swapAnswer(id, false),
   ss: toggleShopSel, sd: deleteShop, sback: unbuy, 'clear-bought': clearBought, bought: boughtForm,
   'new-expense': () => expenseForm(), ee: id => expenseForm(id), settle: arg => settle(...arg.split(',')), ed: deleteExpense,
